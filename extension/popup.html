@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Chess MCP Bridge</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <main class="card">
+    <header class="header">
+      <div class="title-row">
+        <span class="chess-mark" aria-hidden="true">♞</span>
+        <div>
+          <h1>Chess MCP Bridge</h1>
+          <p class="subtitle">Any AI &harr; Chess.com / Lichess / Local</p>
+        </div>
+      </div>
+      <span id="wsBadge" class="badge badge-off">Disconnected</span>
+    </header>
+
+    <section class="panel">
+      <div class="row">
+        <span class="label">MCP Bridge</span>
+        <span id="wsText" class="value">ws://127.0.0.1:8765</span>
+      </div>
+      <div class="row">
+        <span class="label">Detected Board</span>
+        <span id="boardText" class="value">Checking...</span>
+      </div>
+      <p id="errorText" class="error-msg" hidden></p>
+    </section>
+
+    <section class="panel suggestion-panel">
+      <div class="row">
+        <span class="label">Suggested Move</span>
+        <button id="clearSuggestionBtn" type="button" class="btn-link" hidden>Clear</button>
+      </div>
+      <div id="suggestionBody" class="suggestion-empty">
+        No suggestion yet. Ask your MCP AI or click <strong>Suggest Best Move</strong> below.
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="row">
+        <span class="label">Direct AI Coach</span>
+        <button id="toggleAiSettingsBtn" type="button" class="btn-link">Settings</button>
+      </div>
+
+      <div class="actions">
+        <button id="askAiBtn" type="button" class="btn btn-ok">Suggest Move</button>
+        <button id="playAiBtn" type="button" class="btn btn-primary">Play Move</button>
+      </div>
+
+      <label class="port-row" for="autoPlaySelect">
+        <span class="label">Auto-Play (Practice/Bots)</span>
+        <select id="autoPlaySelect" class="compact-select">
+          <option value="off">Off</option>
+          <option value="w">Play White</option>
+          <option value="b">Play Black</option>
+        </select>
+      </label>
+      <p id="autoPlayText" class="hint-msg" hidden></p>
+
+      <div id="aiSettingsBox" class="ai-settings" hidden>
+        <label class="field">
+          <span>Provider</span>
+          <select id="aiProvider">
+            <option value="ollama">Ollama (Local)</option>
+            <option value="gemini">Google Gemini</option>
+            <option value="openai">OpenAI / ChatGPT</option>
+            <option value="openrouter">OpenRouter</option>
+            <option value="groq">Groq</option>
+            <option value="anthropic">Anthropic Claude</option>
+            <option value="custom">Custom OpenAI-Compatible</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Model</span>
+          <input id="aiModel" type="text" placeholder="e.g. llama3.2, gemini-2.5-flash, gpt-4o-mini">
+        </label>
+        <label class="field">
+          <span>Base URL</span>
+          <input id="aiBaseUrl" type="text" placeholder="http://127.0.0.1:11434">
+        </label>
+        <label class="field">
+          <span>API Key (if needed)</span>
+          <input id="aiApiKey" type="password" placeholder="Optional for Ollama">
+        </label>
+        <button id="saveAiBtn" type="button" class="btn btn-secondary">Save AI Config</button>
+      </div>
+      <p id="aiStatusText" class="hint-msg" hidden></p>
+    </section>
+
+    <section class="panel">
+      <label class="port-row" for="portInput">
+        <span class="label">Bridge Port</span>
+        <div class="port-controls">
+          <input id="portInput" type="number" min="1" max="65535" value="8765">
+          <button id="savePortBtn" type="button" class="btn btn-secondary">Save</button>
+        </div>
+      </label>
+    </section>
+
+    <footer class="actions">
+      <button id="reconnectBtn" type="button" class="btn btn-primary">Reconnect</button>
+      <button id="copyMcpBtn" type="button" class="btn btn-secondary">Copy MCP Config</button>
+      <button id="openDemoBtn" type="button" class="btn btn-secondary span-2">Open Practice Board</button>
+    </footer>
+  </main>
+</body>
+</html>

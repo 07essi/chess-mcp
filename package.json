@@ -1,0 +1,31 @@
+{
+  "name": "chess-mcp",
+  "version": "1.0.0",
+  "description": "MCP server and Chrome extension bridge allowing any MCP-compatible AI to read chess boards and play moves.",
+  "type": "module",
+  "main": "server/mcp-server.js",
+  "bin": {
+    "chess-mcp": "./server/mcp-server.js"
+  },
+  "scripts": {
+    "start": "node server/mcp-server.js",
+    "bridge": "node server/mcp-server.js --http",
+    "demo": "node demo/server.js",
+    "test-cli": "node scripts/test-cli.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "mcp",
+    "chess",
+    "chrome-extension"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "chess.js": "^1.4.0",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.3"
+  }
+}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Chess MCP Practice Board</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f141b;
+      --panel: #18202c;
+      --border: #2a3648;
+      --text: #eef2f7;
+      --muted: #93a1b5;
+      --light-sq: #e2d4b7;
+      --dark-sq: #9a7452;
+      --selected: #f59e0b;
+      --last-move: rgba(59, 130, 246, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: auto 320px;
+      gap: 20px;
+      align-items: start;
+      max-width: 920px;
+      width: 100%;
+    }
+
+    @media (max-width: 780px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .board-wrap {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(42px, 64px));
+      grid-template-rows: repeat(8, minmax(42px, 64px));
+      border: 2px solid #090d12;
+      user-select: none;
+    }
+
+    .square {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .square.light { background: var(--light-sq); }
+    .square.dark { background: var(--dark-sq); }
+    .square.selected { outline: 3px solid var(--selected); outline-offset: -3px; }
+    .square.last-move::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--last-move);
+      pointer-events: none;
+    }
+
+    .piece-w { color: #ffffff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85); }
+    .piece-b { color: #111827; text-shadow: 0 1px 1px rgba(255, 255, 255, 0.25); }
+
+    .coord {
+      position: absolute;
+      font-size: 10px;
+      font-weight: 700;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    .coord-file { right: 3px; bottom: 2px; }
+    .coord-rank { left: 3px; top: 2px; }
+    .square.light .coord { color: #5b432c; }
+    .square.dark .coord { color: #f3ead7; }
+
+    .sidebar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    h1 { margin: 0; font-size: 17px; }
+    .status {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #10161e;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .controls { display: flex; gap: 8px; }
+    button {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #232e3e;
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button:hover { filter: brightness(1.1); }
+    .meta-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .mono-box {
+      background: #10161e;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      word-break: break-all;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+  </style>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <div class="board-wrap">
+      <div id="chess-mcp-board" class="board" data-chess-mcp-board="true"></div>
+    </div>
+
+    <aside class="sidebar">
+      <h1>Chess MCP Practice Board</h1>
+      <div id="statusBox" class="status">White to move</div>
+      <div class="controls">
+        <button id="flipBtn" type="button">Flip Board</button>
+        <button id="resetBtn" type="button">Reset Game</button>
+      </div>
+      <div>
+        <div class="meta-label">Current FEN</div>
+        <div id="fenBox" class="mono-box"></div>
+      </div>
+      <div>
+        <div class="meta-label">Moves (PGN)</div>
+        <div id="pgnBox" class="mono-box">(none)</div>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>
